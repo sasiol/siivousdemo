@@ -1,0 +1,83 @@
+
+import { useState } from 'react'
+
+//functions for adding and editing employees
+function useEmployees({ onAdd, onUpdate }) {
+  const emptyForm = {
+    name: '',
+    email: '',
+    phone: '',
+    employmentType: 'Kokoaikainen',
+    maxHours: 8,
+  }
+
+  const [form, setForm] = useState({ ...emptyForm })
+  const [editingId, setEditingId] = useState(null)
+  const [showForm, setShowForm] = useState(false)
+
+  function handleChange(event) {
+    const { name, value } = event.target
+
+    setForm((currentForm) => ({
+      ...currentForm,
+      [name]: value,
+    }))
+  }
+
+  function resetForm() {
+    setForm({ ...emptyForm })
+    setEditingId(null)
+    setShowForm(false)
+  }
+
+  function openNewForm() {
+    resetForm()
+    setShowForm(true)
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    const employee = {
+      ...form,
+      maxHours: Number(form.maxHours),
+    }
+
+    if (editingId !== null) {
+      onUpdate(editingId, employee)
+    } else {
+      onAdd({
+        ...employee,
+        id: crypto.randomUUID(),
+      })
+    }
+
+    resetForm()
+  }
+
+  function startEditing(employee) {
+    setForm({
+      name: employee.name,
+      email: employee.email,
+      phone: employee.phone,
+      employmentType: employee.employmentType,
+      maxHours: employee.maxHours,
+    })
+
+    setEditingId(employee.id)
+    setShowForm(true)
+  }
+
+  return {
+    form,
+    editingId,
+    showForm,
+    handleChange,
+    handleSubmit,
+    resetForm,
+    openNewForm,
+    startEditing,
+  }
+}
+
+export default useEmployees

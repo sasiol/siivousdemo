@@ -1,0 +1,122 @@
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+
+
+/* Weekly planning board */
+
+.week-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.week-day-column {
+  min-width: 0;
+  padding: 12px;
+  background: #F5F7FA;
+  border: 1px solid #E5E9F0;
+  border-radius: 12px;
+  min-height: 180px;
+}
+
+.week-day-heading {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.empty-day {
+  color: #8A94A6;
+  font-size: 13px;
+}
+
+.scheduled-job-card {
+  background: white;
+  border: 1px solid #E1E5EC;
+  border-radius: 9px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.scheduled-job-card h4 {
+  font-size: 14px;
+  margin: 8px 0;
+  color: var(--color-navy);
+}
+
+.scheduled-job-card p {
+  font-size: 12px;
+  margin: 5px 0;
+  color: var(--color-muted);
+}
+
+.edit-job-button {
+  margin-top: 10px;
+  padding: 7px 12px;
+  border: 1px solid #D5DAE3;
+  border-radius: 6px;
+  background: white;
+  color: var(--color-navy);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.edit-job-button:hover {
+  background: #F5F7FA;
+}
+
+.edit-assignment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E5E9F0;
+}
+
+.edit-assignment-form button {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-blue);
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.edit-assignment-form .cancel-edit-button {
+  background: #E9EDF3;
+  color: var(--color-navy);
+}
+
+.edit-assignment-form .remove-assignment-button {
+  background: transparent;
+  color: #DC2626;
+}
+
+@media (max-width: 1100px) {
+  .week-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .week-board {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
