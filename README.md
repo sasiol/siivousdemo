@@ -1,16 +1,73 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# SiivousDemo
 
-Currently, two official plugins are available:
+## Projektin kuvaus
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SiivousDemo on Reactilla toteutettu demo-sovellus siivousyrityksen siivouskohteiden ja työntekijöiden työvuorojen suunnitteluun.
 
-## React Compiler
+## Ratkaistu ongelma
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Lähdin ratkaisemaan ongelmaa, jossa työntekijälle saatetaan aikatauluttaa enemmän siivoustöitä kuin hänen työpäiväänsä mahtuu. Tällöin työntekijän työaika voi loppua kesken ennen kuin kaikki kohteet on ehditty siivota.
 
-## Expanding the ESLint configuration
+Toteutin sovellukseen toiminnon, jossa jokaiselle siivouskohteelle määritellään arvioitu siivousaika. Kun töitä aikataulutetaan työntekijälle, sovellus laskee niiden yhteenlasketun työajan ja näyttää varoituksen, jos työntekijän käytettävissä oleva työaika ylittyy. Lisäksi sovellus varoittaa, jos työntekijälle yritetään aikatauluttaa kaksi päällekkäistä työtehtävää.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Näin työmäärää voidaan arvioida jo aikataulutusvaiheessa ja välttää epärealistisia työpäiviä.
+
+## Ominaisuudet
+
+- Siivouskohteiden lisääminen, muokkaaminen ja poistaminen
+- Työntekijöiden lisääminen, muokkaaminen ja poistaminen
+- Siivoustöiden aikatauluttaminen työntekijöille viikonpäivien mukaan
+- Siivoustyön arvioidun keston ja aloitusajan määrittäminen
+- Työntekijöiden päivittäisen työmäärän seuranta
+- Varoitukset työajan ylittymisestä ja päällekkäisistä työtehtävistä
+- Aikatauluttamattomien töiden tarkastelu
+- Tietojen tallentaminen selaimen `localStorage`-toiminnolla
+
+## Käytetyt teknologiat
+
+- React
+- JavaScript
+- CSS
+- Vite
+- localStorage
+
+## Käynnistäminen paikallisesti
+
+Kloonaa repositorio:
+
+```bash
+git clone https://github.com/sasiol/siivousdemo.git
+```
+
+Siirry projektin kansioon:
+
+```bash
+cd siivousdemo
+```
+
+Asenna riippuvuudet:
+
+```bash
+npm install
+```
+
+Käynnistä kehityspalvelin:
+
+```bash
+npm run dev
+```
+
+## Tunnetut rajoitukset ja jatkokehitys
+
+- Sovelluksessa ei ole erillistä backendia tai tietokantaa. Demo käyttää esimerkkidataa (mockdata), React-hookeja sovelluksen tilan hallintaan sekä selaimen `localStorage`-tallennusta.
+- Tiedot tallentuvat vain kyseisen selaimen paikalliseen tallennustilaan, joten niitä ei voi jakaa eri käyttäjien tai laitteiden välillä.
+- Matkustusaikoja siivouskohteiden välillä ei vielä huomioida työvuorojen suunnittelussa.
+- Sovelluksessa ei ole käyttäjätunnuksia tai kirjautumista.
+- Sovellus on demo, eikä sitä ole tarkoitettu sellaisenaan tuotantokäyttöön.
+
+Jatkokehityksenä sovellukseen voisi lisätä backendin ja tietokannan, käyttäjähallinnan sekä matkustusaikojen huomioimisen työvuorojen suunnittelussa.
+
+## Demo
+
+[SiivousDemo – Avaa sovellus](https://siivousdemo-kohl.vercel.app/)
