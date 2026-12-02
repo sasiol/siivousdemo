@@ -64,7 +64,7 @@ npm run dev
 - Tiedot tallentuvat vain kyseisen selaimen paikalliseen tallennustilaan, joten niitä ei voi jakaa eri käyttäjien tai laitteiden välillä.
 - Matkustusaikoja siivouskohteiden välillä ei vielä huomioida työvuorojen suunnittelussa.
 - Sovelluksessa ei ole käyttäjätunnuksia tai kirjautumista.
-- Sovellus on demo, eikä sitä ole tarkoitettu sellaisenaan tuotantokäyttöön.
+- Sovellus on suunniteltu ensisijaisesti käytettäväksi tietokoneen selaimella, eikä mobiilinäyttöjen toimivuutta ole erikseen testattu.
 
 Jatkokehityksenä sovellukseen voisi lisätä backendin ja tietokannan, käyttäjähallinnan sekä matkustusaikojen huomioimisen työvuorojen suunnittelussa.
 
